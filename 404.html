@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!--
+  La page des liens de duel de Cacaboom : https://cacaboom-game.github.io/j/4821?k=7QX2. Sur GitHub Pages, une adresse
+  sans fichier reçoit ce 404.html et l'adresse reste /j/4821 : c'est le lien universel, que l'iPhone ouvre directement
+  dans le jeu s'il est installé. Sinon, cette page lit le code dans l'adresse et le montre en très gros, avec « Ouvrir
+  le duel » (cacaboom://) et l'App Store. Aucun outil tiers, aucune police téléchargée, rien de noté, aucun cookie.
+-->
+<title>On t'invite à un duel de Cacaboom !</title>
+<meta property="og:title" content="On t'invite à un duel de Cacaboom !">
+<meta property="og:description" content="Touche pour jouer. / Tap to play.">
+<meta property="og:image" content="https://cacaboom-game.github.io/apercu.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFF4E3">
+<style>
+:root{--cream:#FFF4E3;--brown:#3B2413;--text:#4A2C17;--soft:#8A6A55;--pink:#FF7BAC;--pinkDark:#E0588E;--white:#FFFFFF;--line:#EADBC4;--yellow:#FFD166}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--text)}
+body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif;padding:28px 18px 40px;max-width:460px;margin:0 auto;text-align:center}
+.label{font-size:20px;color:var(--soft);font-weight:600;margin:6px 0 8px}
+.code{display:flex;justify-content:center;gap:12px;margin-bottom:22px}
+.code span{display:inline-flex;align-items:center;justify-content:center;width:62px;height:70px;font-size:44px;font-weight:700;background:var(--white);border:3px solid var(--brown);border-radius:16px;box-shadow:0 5px 0 var(--line)}
+h1{font-size:27px;line-height:1.2;margin:0 0 22px}
+h2{font-size:19px;margin:0 0 12px}
+.btn{display:block;text-decoration:none;font-weight:700;border:3px solid var(--brown);border-radius:999px;padding:16px 12px}
+.pink{background:var(--pink);color:var(--white);font-size:24px;box-shadow:0 5px 0 var(--pinkDark);margin-bottom:28px}
+.white{background:var(--white);color:var(--text);font-size:18px;box-shadow:0 5px 0 var(--line);flex:1}
+.step{display:flex;align-items:center;gap:12px;margin:0 0 16px;text-align:left;font-size:17px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--brown);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.help{background:#FDEBD3;border-radius:16px;padding:12px 14px;text-align:left;font-size:15px;color:var(--soft);line-height:1.4;margin-top:22px}
+.help p{margin:0 0 8px}.help p:last-child{margin:0}
+</style>
+</head>
+<body>
+<main id="page">
+<h1>On t'invite à un duel de Cacaboom !</h1>
+<noscript><p>Ouvre Cacaboom, touche « J'ai un code » et tape le code de ton pote (les 4 chiffres de cette adresse).</p><p lang="en">Open Cacaboom, tap “I have a code” and type your friend's code (the 4 digits in this address).</p><p><a class="btn white" href="https://apps.apple.com/app/id6816433375">App Store</a></p></noscript>
+</main>
+<script>
+(function () {
+  var TEXTS = {
+ "fr": {
+  "title": "On t'invite à un duel de Cacaboom !",
+  "codeLabel": "Code",
+  "haveIt": "Tu as Cacaboom ?",
+  "open": "Ouvrir le duel",
+  "notYet": "Pas encore ?",
+  "install": "Installer Cacaboom, c'est gratuit",
+  "comeBack": "Reviens ici et touche « Ouvrir le duel ».",
+  "help1": "Ça ne s'ouvre pas ? Ouvre Cacaboom, touche « J'ai un code » (sous « Jouer », ou dans « À deux » puis « Chacun son iPhone ») et tape {code}.",
+  "help2": "Tu es dans Snapchat, Instagram ou TikTok ? Touche « … » puis « Ouvrir dans Safari ».",
+  "help3": "Pas de bouton « J'ai un code » ? Mets Cacaboom à jour.",
+  "noCode": "Ouvre Cacaboom pour jouer à deux."
+ },
+ "en": {
+  "title": "You're invited to a Cacaboom duel!",
+  "codeLabel": "Code",
+  "haveIt": "Got Cacaboom?",
+  "open": "Open the duel",
+  "notYet": "Not yet?",
+  "install": "Get Cacaboom, it's free",
+  "comeBack": "Come back here and tap “Open the duel”.",
+  "help1": "Nothing opens? Open Cacaboom, tap “I have a code” (under “Play”, or in “Two players” then “Each on your iPhone”) and type {code}.",
+  "help2": "In Snapchat, Instagram or TikTok? Tap “…” then “Open in Safari”.",
+  "help3": "No “I have a code” button? Update Cacaboom.",
+  "noCode": "Open Cacaboom to play together."
+ }
+};
+  var STORE = 'https://apps.apple.com/app/id6816433375';
+  var lang = (navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  var T = TEXTS[lang];
+  // Le code (4 chiffres) et la clé du lien (4 lettres sans I, O, 0 ni 1) : rien d'autre n'est jamais recopié.
+  var m = /^\/j\/([0-9]{4})(?:\.html)?\/?$/.exec(location.pathname);
+  var params = new URLSearchParams(location.search);
+  var code = m ? m[1] : null;
+  var k = params.get('k');
+  var key = k && /^[A-HJ-NP-Z2-9]{4}$/.test(k) ? k : null;
+  var qr = params.get('q') === '1';
+  var q = [key ? 'k=' + key : '', qr ? 'q=1' : ''].filter(Boolean).join('&');
+  var open = code ? 'cacaboom://j/' + code + (q ? '?' + q : '') : 'cacaboom://';
+  var page = document.getElementById('page');
+  document.documentElement.lang = lang;
+  page.textContent = '';
+  function add(parent, tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  if (code) {
+    add(page, 'div', 'label', T.codeLabel);
+    var box = add(page, 'div', 'code');
+    box.setAttribute('aria-label', T.codeLabel + ' ' + code);
+    for (var i = 0; i < code.length; i++) add(box, 'span', '', code[i]);
+    document.title = T.title;
+    add(page, 'h1', '', T.title);
+  } else {
+    add(page, 'h1', '', T.noCode);
+  }
+  add(page, 'h2', '', T.haveIt);
+  add(page, 'a', 'btn pink', T.open).href = open;
+  add(page, 'h2', '', T.notYet);
+  var s1 = add(page, 'div', 'step');
+  add(s1, 'span', 'num', '1');
+  add(s1, 'a', 'btn white', T.install).href = STORE;
+  var s2 = add(page, 'div', 'step');
+  add(s2, 'span', 'num', '2');
+  add(s2, 'span', '', T.comeBack);
+  var help = add(page, 'div', 'help');
+  var lines = code ? [T.help1.replace('{code}', code), T.help2, T.help3] : [T.help2, T.help3];
+  for (var j = 0; j < lines.length; j++) add(help, 'p', '', lines[j]);
+})();
+</script>
+</body>
+</html>

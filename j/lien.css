@@ -1,0 +1,16 @@
+:root{--cream:#FFF4E3;--brown:#3B2413;--text:#4A2C17;--soft:#8A6A55;--pink:#FF7BAC;--pinkDark:#E0588E;--white:#FFFFFF;--line:#EADBC4;--yellow:#FFD166}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--text)}
+body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif;padding:28px 18px 40px;max-width:460px;margin:0 auto;text-align:center}
+.label{font-size:20px;color:var(--soft);font-weight:600;margin:6px 0 8px}
+.code{display:flex;justify-content:center;gap:12px;margin-bottom:22px}
+.code span{display:inline-flex;align-items:center;justify-content:center;width:62px;height:70px;font-size:44px;font-weight:700;background:var(--white);border:3px solid var(--brown);border-radius:16px;box-shadow:0 5px 0 var(--line)}
+h1{font-size:27px;line-height:1.2;margin:0 0 22px}
+h2{font-size:19px;margin:0 0 12px}
+.btn{display:block;text-decoration:none;font-weight:700;border:3px solid var(--brown);border-radius:999px;padding:16px 12px}
+.pink{background:var(--pink);color:var(--white);font-size:24px;box-shadow:0 5px 0 var(--pinkDark);margin-bottom:28px}
+.white{background:var(--white);color:var(--text);font-size:18px;box-shadow:0 5px 0 var(--line);flex:1}
+.step{display:flex;align-items:center;gap:12px;margin:0 0 16px;text-align:left;font-size:17px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--brown);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.help{background:#FDEBD3;border-radius:16px;padding:12px 14px;text-align:left;font-size:15px;color:var(--soft);line-height:1.4;margin-top:22px}
+.help p{margin:0 0 8px}.help p:last-child{margin:0}

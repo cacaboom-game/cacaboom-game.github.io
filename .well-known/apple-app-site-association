@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "5MH67S6V6Q.com.gregorymesser.cacaboom",
+        "appIDs": ["5MH67S6V6Q.com.gregorymesser.cacaboom"],
+        "paths": ["/j/*"],
+        "components": [{ "/": "/j/*", "comment": "Duel Cacaboom" }]
+      }
+    ]
+  }
+}
