@@ -3,24 +3,369 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cacaboom</title>
-<meta name="description" content="Cacaboom, le jeu iPhone où les cacas fusionnent. Gratuit.">
-<meta property="og:title" content="Cacaboom">
+<title>Cacaboom : le jeu iPhone le plus drôle des toilettes</title>
+<meta name="description" content="Fais tomber les cacas, fusionne-les et fais tout péter. Pars en voyage avec tes toilettes, du Stade à la Lune, et défie le Big Boom. Gratuit sur iPhone et iPad.">
+<meta name="apple-itunes-app" content="app-id=6816433375">
+<meta property="og:title" content="Cacaboom : le jeu le plus drôle des toilettes">
+<meta property="og:description" content="Fusionne les cacas, fais tout péter. Gratuit sur iPhone et iPad.">
 <meta property="og:image" content="https://cacaboom-game.github.io/apercu.png">
-<meta name="theme-color" content="#FFF4E3">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5BB8F0">
+<link rel="canonical" href="https://cacaboom-game.github.io/">
+<link rel="icon" href="/apercu.png">
+<link rel="apple-touch-icon" href="/apercu.png">
+<link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Cacaboom","operatingSystem":"iOS","applicationCategory":"GameApplication","inLanguage":["fr","en"],"description":"Fais tomber les cacas, fusionne-les et fais tout péter. Voyages, duel à deux, 8 copains à débloquer.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"installUrl":"https://apps.apple.com/app/id6816433375","author":{"@type":"Organization","name":"Mochi Studio"}}
+</script>
 <style>
-html,body{margin:0;background:#FFF4E3;color:#4A2C17}
-body{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif;padding:40px 18px;max-width:460px;margin:0 auto;text-align:center}
-img{width:160px;height:160px;border-radius:50%}
-h1{font-size:34px;margin:16px 0 8px}
-p{font-size:18px;margin:0 0 24px}
-a{display:block;text-decoration:none;font-weight:700;border:3px solid #3B2413;border-radius:999px;padding:16px 12px;background:#FF7BAC;color:#fff;font-size:22px;box-shadow:0 5px 0 #E0588E}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --brown:#4A2C1F;--cream:#FFF4E6;--pink:#FF8FB8;--pinkDeep:#FF6FA3;--pinkPale:#FFD3E3;
+  --blue:#5BB8F0;--blueDeep:#3C9AD6;--bluePale:#CDEBFB;--yellow:#FFD166;--yellowDeep:#E8B340;
+  --ease-out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Fredoka,ui-rounded,system-ui,sans-serif;font-weight:500;color:var(--brown);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h2{font-weight:700;font-size:clamp(30px,7.4vw,46px);line-height:1.05;letter-spacing:.2px}
+.lead{font-size:clamp(17px,4.4vw,20px);line-height:1.4;opacity:.85;margin-top:10px}
+.outline{-webkit-text-stroke:3px var(--brown);paint-order:stroke fill}
+
+/* Boutons */
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--pinkDeep);color:#fff;text-decoration:none;font-weight:600;font-size:clamp(19px,5.2vw,22px);white-space:nowrap;padding:15px 26px;border:4px solid var(--brown);border-radius:999px;box-shadow:0 6px 0 var(--brown);transition:transform .16s var(--ease-out),box-shadow .16s var(--ease-out)}
+.play:active{transform:translateY(4px) scale(.98);box-shadow:0 2px 0 var(--brown)}
+.play svg{width:20px;height:20px}
+.badge{display:inline-block;transition:transform .16s var(--ease-out)}
+.badge:active{transform:scale(.97)}
+.badge img{height:56px;width:auto}
+.small{font-size:15px;opacity:.8;margin-top:12px}
+
+/* Téléphone */
+.phone{position:relative;width:min(262px,66vw);aspect-ratio:390/844;border:6px solid var(--brown);border-radius:34px;overflow:hidden;background:var(--cream);box-shadow:0 10px 0 var(--brown),0 30px 60px rgba(74,44,31,.25)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 1. Haut de page */
+.hero{position:relative;background:radial-gradient(120% 80% at 50% 0%,#7DCBF7 0%,var(--blue) 55%,var(--blueDeep) 100%);padding:34px 0 120px;overflow:hidden;text-align:center;color:#fff}
+.hero .grid{display:grid;gap:30px;justify-items:center;position:relative;z-index:2}
+.logo{font-weight:700;font-size:clamp(44px,13.2vw,104px);line-height:.95;color:var(--yellow);-webkit-text-stroke:4px var(--brown);paint-order:stroke fill;text-shadow:0 7px 0 var(--brown);transform:rotate(-4deg);white-space:nowrap}
+.logo span{display:inline-block;animation:pop .7s var(--spring) both}
+.tag{font-weight:600;font-size:clamp(21px,5.6vw,30px);margin-top:16px;color:#fff;-webkit-text-stroke:1.5px var(--brown);paint-order:stroke fill;text-shadow:0 3px 0 var(--brown)}
+.hero .copy p.sub{font-size:18px;margin:10px auto 22px;max-width:30ch;color:#fff;opacity:.95}
+.hero .small{color:#fff}
+.hero .stage{position:relative;padding-top:30px}
+.king{position:absolute;width:120px;top:-26px;right:-54px;z-index:3;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.spark{position:absolute;width:26px;animation:twinkle 1.8s ease-in-out infinite}
+.float{position:absolute;z-index:1;opacity:.95;animation:drift 7s ease-in-out infinite}
+@keyframes pop{from{transform:translateY(30px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-18px) rotate(calc(var(--r,0deg) * -1))}}
+@keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+
+/* Bandeau qui défile */
+.marquee{background:var(--yellow);border-top:5px solid var(--brown);border-bottom:5px solid var(--brown);overflow:hidden;transform:rotate(-2deg);margin:-10px -10px -16px;position:relative;z-index:4;box-shadow:0 6px 0 rgba(74,44,31,.25)}
+.marquee div{display:flex;width:max-content;animation:roll 18s linear infinite}
+.marquee span{font-weight:700;font-size:22px;padding:10px 18px;white-space:nowrap}
+.marquee i{font-style:normal;align-self:center;color:var(--pinkDeep);font-size:20px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* Vagues */
+.wave{display:block;width:100%;height:70px;margin-top:-69px;position:relative;z-index:3}
+
+/* 2. Comment on joue */
+.how{background:var(--pink);padding:40px 0 110px;text-align:center;position:relative}
+.how h2{color:#fff;-webkit-text-stroke:3px var(--brown);paint-order:stroke fill;text-shadow:0 5px 0 var(--brown)}
+.how h2 em{font-style:normal;color:var(--yellow)}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 22px 18px;margin:0 -22px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%;scroll-snap-align:center;background:#fff;border:4px solid var(--brown);border-radius:28px;padding:14px 14px 18px;box-shadow:0 7px 0 var(--brown);text-align:center}
+.card .clip{border-radius:18px;overflow:hidden;border:3px solid var(--brown);aspect-ratio:390/700;background:var(--cream)}
+.card .clip video,.post .win video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--yellow);border:3px solid var(--brown);font-weight:700;font-size:20px;margin:-34px auto 6px;position:relative;box-shadow:0 3px 0 var(--brown)}
+.card b{display:block;font-weight:700;font-size:22px;line-height:1.15}
+.card span{display:block;font-size:16px;opacity:.75;margin-top:4px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.5;transition:opacity .2s,transform .2s var(--ease-out)}
+.dots i.on{opacity:1;transform:scale(1.3)}
+
+/* 3. Big Boom */
+.boss{background:var(--yellow);padding:40px 0 110px;position:relative;overflow:hidden}
+.boss .grid{display:grid;gap:28px;justify-items:center;text-align:center}
+.boss h2{color:var(--brown)}
+.pill{display:inline-block;background:var(--pinkDeep);color:#fff;font-weight:600;font-size:16px;padding:6px 16px;border-radius:999px;border:3px solid var(--brown);box-shadow:0 3px 0 var(--brown);margin-bottom:14px;transform:rotate(-2deg)}
+.boss .stage{position:relative}
+.boss .bb{position:absolute;width:110px;right:-34px;top:-58px;z-index:3;animation:shake 1.6s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(-6deg) scale(1)}40%{transform:rotate(5deg) scale(1.06)}60%{transform:rotate(-3deg) scale(1.02)}}
+
+
+/* Voyages */
+.trip{background:var(--yellow);padding:40px 0 110px;position:relative;overflow:hidden}
+.trip .top{display:grid;gap:26px;justify-items:center;text-align:center}
+.trip h2 em{font-style:normal;color:var(--pinkDeep)}
+.posts{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 22px 26px;margin:20px -22px 0;scrollbar-width:none}
+.posts::-webkit-scrollbar{display:none}
+.post{flex:0 0 74%;scroll-snap-align:center;background:var(--bg);border:4px solid var(--brown);border-radius:24px;padding:12px 12px 16px;box-shadow:0 7px 0 var(--brown);position:relative;text-align:left}
+.post:nth-child(odd){transform:rotate(-1.5deg)}.post:nth-child(even){transform:rotate(1.5deg)}
+.post .win{border-radius:16px;overflow:hidden;border:3px solid var(--brown);aspect-ratio:390/640;background:#fff}
+.post .head{position:absolute;width:86px;right:-12px;top:-34px;z-index:2;filter:drop-shadow(0 4px 0 rgba(74,44,31,.25));animation:bob 2.8s ease-in-out infinite}
+.post h3{font-weight:700;font-size:24px;margin:12px 4px 2px}
+.post .who{font-size:15px;opacity:.75;margin:0 4px}
+.post .trap{display:inline-block;margin:10px 4px 0;background:var(--ink);color:#fff;font-weight:600;font-size:16px;padding:6px 14px;border-radius:999px;border:3px solid var(--brown)}
+.post .stamp{position:absolute;right:14px;bottom:16px;width:58px;height:58px;border-radius:50%;border:3px dashed var(--ink);display:grid;place-items:center;background:rgba(255,255,255,.9);transform:rotate(-12deg)}
+.post .stamp img{width:72%}
+.finale{background:linear-gradient(180deg,#FFE7A3,var(--yellow));padding:40px 0 110px;position:relative;overflow:hidden}
+.finale .grid{display:grid;gap:30px;justify-items:center;text-align:center}
+.quote{position:relative;display:inline-block;background:#fff;border:4px solid var(--brown);border-radius:24px;padding:14px 20px;font-weight:600;font-size:20px;box-shadow:0 5px 0 var(--brown);margin-top:18px;max-width:300px}
+.quote::after{content:"";position:absolute;left:46px;bottom:-15px;width:22px;height:22px;background:#fff;border-right:4px solid var(--brown);border-bottom:4px solid var(--brown);transform:rotate(45deg)}
+.boss-head{width:150px;margin:22px auto 0;animation:shake 1.8s ease-in-out infinite}
+.finale .stage{position:relative}
+.finale .crown{position:absolute;width:86px;right:-36px;top:-30px;transform:rotate(18deg);z-index:3}
+
+/* 4. La bande */
+.band{background:var(--cream);padding:40px 0 110px;text-align:center}
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;margin-top:30px}
+.mate{display:grid;justify-items:center;gap:8px;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.mate .disc{width:min(78px,19vw);aspect-ratio:1;border-radius:50%;border:4px solid var(--brown);box-shadow:0 5px 0 var(--brown);display:grid;place-items:center;transition:transform .25s var(--spring)}
+.mate .disc img{width:84%;animation:hop 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.mate:active .disc{transform:scale(.92)}
+.mate.boing .disc{animation:boing .5s var(--spring)}
+.mate b{font-weight:600;font-size:15px}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-10px)}90%{transform:translateY(0)}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(1)}}
+
+/* 5. Duel */
+.duel{background:linear-gradient(100deg,var(--pinkPale) 0 50%,var(--bluePale) 50% 100%);padding:40px 0 110px;text-align:center;position:relative}
+.duel .grid{display:grid;gap:28px;justify-items:center}
+.vs{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 6px}
+.vs .d{width:86px;height:86px;border-radius:50%;border:4px solid var(--brown);box-shadow:0 5px 0 var(--brown);display:grid;place-items:center}
+.vs .d img{width:72%}
+.vs .p{background:var(--pink)}.vs .b{background:var(--blue)}
+.vs .x{width:48px;height:48px;border-radius:50%;background:var(--yellow);border:4px solid var(--brown);display:grid;place-items:center;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--yellowDeep)}
+.pair{display:flex;align-items:center;gap:6px;padding-bottom:20px}
+.pair .x{width:48px;height:48px;flex:none;border-radius:50%;background:var(--yellow);border:4px solid var(--brown);display:grid;place-items:center;font-weight:700;font-size:18px;box-shadow:0 4px 0 var(--yellowDeep);position:relative;z-index:2;margin:0 -18px}
+.phone.mini{width:min(150px,38vw);aspect-ratio:660/960;border-radius:26px;overflow:visible}
+.phone.mini video{border-radius:20px}
+.phone.mini.blue{transform:rotate(-6deg);box-shadow:0 8px 0 var(--brown),0 0 0 6px var(--blue),0 20px 40px rgba(74,44,31,.2)}
+.phone.mini.pink{transform:rotate(6deg);box-shadow:0 8px 0 var(--brown),0 0 0 6px var(--pink),0 20px 40px rgba(74,44,31,.2)}
+.phone.mini>span{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);color:#fff;font-weight:600;font-size:15px;padding:4px 14px;border-radius:999px;border:3px solid var(--brown);white-space:nowrap}
+.phone.mini.blue>span{background:var(--blue)}.phone.mini.pink>span{background:var(--pinkDeep)}
+.modes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.modes span{background:#fff;border:3px solid var(--brown);border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px;box-shadow:0 3px 0 var(--brown)}
+
+/* 6. Fin */
+.final{background:radial-gradient(100% 90% at 50% 10%,#7DCBF7,var(--blue) 60%,var(--blueDeep));padding:50px 0 60px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.final .king2{width:170px;margin:0 auto 10px;animation:bob 2.6s ease-in-out infinite}
+.final h2{-webkit-text-stroke:3px var(--brown);paint-order:stroke fill;text-shadow:0 5px 0 var(--brown);margin-bottom:22px}
+footer{background:var(--brown);color:var(--cream);padding:26px 0 calc(26px + env(safe-area-inset-bottom));text-align:center;font-size:15px}
+footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer a{text-decoration:none;opacity:.9}
+
+/* Barre du bas (téléphone) */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:12px;background:#fff;border:4px solid var(--brown);border-radius:22px;padding:8px 10px;box-shadow:0 6px 0 var(--brown);transform:translateY(140%);transition:transform .35s var(--ease-out)}
+.dock.show{transform:none}
+.dock img.ic{width:46px;height:46px;border-radius:12px;border:2px solid var(--brown);background:var(--cream)}
+.dock div{flex:1;text-align:left;line-height:1.15}
+.dock b{display:block;font-weight:700;font-size:17px}
+.dock small{font-size:13px;opacity:.75}
+.dock a{background:var(--pinkDeep);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:10px 16px;border-radius:999px;border:3px solid var(--brown)}
+
+@media (min-width:900px){
+  .hero{padding:60px 0 150px;text-align:left}
+  .hero .grid{grid-template-columns:1.1fr .9fr;align-items:center;justify-items:start}
+  .hero .copy p.sub{margin-left:0}
+  .hero .cta{justify-content:flex-start}
+  .phone{width:350px}
+  .phone.mini{width:190px}
+  .boss .bb{width:150px;right:-80px;top:-50px}
+  .tag{font-size:34px}
+  .hero .copy p.sub{font-size:22px;max-width:32ch}
+  .lead{font-size:21px}
+  .cards{overflow:visible;justify-content:center;margin:0;padding:34px 0 18px}
+  .card{flex:0 0 300px}
+  .dots{display:none}
+  .boss .grid,.duel .grid{grid-template-columns:1fr 1fr;align-items:center;text-align:left;justify-items:start}
+  .boss .grid>.stage,.duel .grid>.stage{justify-self:center}
+  .vs,.modes{justify-content:flex-start}
+  .crew{grid-template-columns:repeat(8,1fr);max-width:900px;margin-left:auto;margin-right:auto}
+  .dock{display:none}
+  .posts{overflow:visible;flex-wrap:wrap;justify-content:center;margin:20px 0 0;padding:40px 0 10px;gap:44px 30px}
+  .post{flex:0 0 300px}
+  .trip .top,.finale .grid{grid-template-columns:1fr 1fr;text-align:left;justify-items:start;align-items:center}
+  .trip .top>.stage,.finale .grid>.stage{justify-self:center}
+  .boss-head{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<img src="/apercu.png" alt="">
-<h1>Cacaboom</h1>
-<p>Le jeu iPhone où les cacas fusionnent.<br><span lang="en">The iPhone game where poops merge.</span></p>
-<a href="https://apps.apple.com/app/id6816433375">App Store</a>
+
+<header class="hero">
+  <img class="float" src="/assets/img/tete-banquise.svg" alt="" style="width:62px;left:3%;top:56%;--r:-12deg">
+  <img class="float" src="/assets/img/tete-lune.svg" alt="" style="width:64px;right:3%;top:50%;--r:10deg;animation-delay:-2s">
+  <img class="float" src="/assets/img/tete-avion.svg" alt="" style="width:54px;left:6%;bottom:8%;--r:10deg;animation-delay:-4s">
+  <img class="float" src="/assets/img/tete-baleine.svg" alt="" style="width:58px;right:6%;bottom:11%;--r:-10deg;animation-delay:-1s">
+  <img class="spark" src="/assets/img/spark.svg" alt="" style="left:8%;top:4%">
+  <img class="spark" src="/assets/img/spark.svg" alt="" style="right:7%;top:44%;animation-delay:-.9s">
+  <div class="wrap grid">
+    <div class="copy">
+      <h1 class="logo" aria-label="Cacaboom !"><span style="animation-delay:.02s">C</span><span style="animation-delay:.06s">A</span><span style="animation-delay:.1s">C</span><span style="animation-delay:.14s">A</span><span style="animation-delay:.18s">B</span><span style="animation-delay:.22s">O</span><span style="animation-delay:.26s">O</span><span style="animation-delay:.3s">M</span><span style="animation-delay:.38s">&nbsp;!</span></h1>
+      <p class="tag">Le jeu le plus drôle des toilettes</p>
+      <p class="sub">Fusionne les cacas, fais tout péter, et pars en voyage avec tes toilettes&nbsp;!</p>
+      <div class="cta" id="cta">
+        <a class="play" href="https://apps.apple.com/app/id6816433375">Télécharger gratuitement</a>
+        <a class="badge" href="https://apps.apple.com/app/id6816433375"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/fr-fr" alt="Télécharger dans l'App Store" width="168" height="56"></a>
+      </div>
+      <p class="small">Gratuit sur iPhone et iPad</p>
+    </div>
+    <div class="stage">
+      <img class="king" src="/assets/img/tete-bigboom.svg" alt="">
+      <div class="phone"><video src="/assets/v/hero.mp4" poster="/assets/v/hero.jpg" autoplay muted loop playsinline></video></div>
+    </div>
+  </div>
+</header>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF8FB8" d="M0 40 C 240 0 480 70 720 36 S 1200 0 1440 34 V70 H0 Z"/><path fill="none" stroke="#4A2C1F" stroke-width="5" d="M0 40 C 240 0 480 70 720 36 S 1200 0 1440 34"/></svg>
+<div class="marquee" aria-hidden="true"><div><span>FUSIONNE</span><i>✦</i><span>FAIS CACABOUM</span><i>✦</i><span>PARS EN VOYAGE</span><i>✦</i><span>DÉFIE LE BIG BOOM</span><i>✦</i><span>FUSIONNE</span><i>✦</i><span>FAIS CACABOUM</span><i>✦</i><span>PARS EN VOYAGE</span><i>✦</i><span>DÉFIE LE BIG BOOM</span><i>✦</i></div></div>
+<section class="how">
+  <div class="wrap">
+    <h2>Pousse, pousse,<br><em>CACABOUM&nbsp;!</em></h2>
+    <div class="cards" id="cards">
+      <article class="card"><div class="clip"><video data-src="/assets/v/fusion.mp4" poster="/assets/v/fusion.jpg" muted loop playsinline></video></div><div class="num">1</div><b>Deux pareils&nbsp;? Ils fusionnent&nbsp;!</b><span>Et ils grossissent à chaque fois.</span></article>
+      <article class="card"><div class="clip"><video data-src="/assets/v/combo.mp4" poster="/assets/v/combo.jpg" muted loop playsinline></video></div><div class="num">2</div><b>Enchaîne les combos&nbsp;!</b><span>Du caca de souris au caca de mammouth.</span></article>
+      <article class="card"><div class="clip"><video data-src="/assets/v/chasse.mp4" poster="/assets/v/chasse.jpg" muted loop playsinline></video></div><div class="num">3</div><b>Ça déborde&nbsp;? Tire la chasse&nbsp;!</b><span>Glou glou, la cuvette respire.</span></article>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFD166" d="M0 30 C 300 70 520 0 760 30 S 1180 66 1440 26 V70 H0 Z"/><path fill="none" stroke="#4A2C1F" stroke-width="5" d="M0 30 C 300 70 520 0 760 30 S 1180 66 1440 26"/></svg>
+<section class="trip">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="pill">Les voyages</span>
+        <h2>Tes toilettes <em>décollent&nbsp;!</em></h2>
+        <p class="lead">Choisis ta carte postale et pars faire caca au bout du monde. Fais un CACABOUM là-bas&nbsp;: tu gagnes le cadeau&nbsp;!</p>
+      </div>
+      <div class="stage"><div class="phone"><video data-src="/assets/v/choix.mp4" poster="/assets/v/choix.jpg" muted loop playsinline></video></div></div>
+    </div>
+    <div class="posts" id="posts">
+      <article class="post" style="--bg:#FFE1E4;--ink:#E8505B"><img class="head" src="/assets/img/tete-stade.svg" alt=""><div class="win"><video data-src="/assets/v/stade.mp4" poster="/assets/v/stade.jpg" muted loop playsinline></video></div><span class="stamp"><img src="/assets/img/souvenir-stade.svg" alt=""></span><h3>Le Stade</h3><p class="who">Chez Monsieur Micro</p><span class="trap">Marque un but !</span></article>
+      <article class="post" style="--bg:#E2F2FF;--ink:#3C9AD6"><img class="head" src="/assets/img/tete-banquise.svg" alt=""><div class="win"><video data-src="/assets/v/banquise.mp4" poster="/assets/v/banquise.jpg" muted loop playsinline></video></div><span class="stamp"><img src="/assets/img/souvenir-banquise.svg" alt=""></span><h3>La Banquise</h3><p class="who">Chez Pirouette</p><span class="trap">Ça gèle !</span></article>
+      <article class="post" style="--bg:#E3F6E8;--ink:#2E9E5B"><img class="head" src="/assets/img/tete-mamie.svg" alt=""><div class="win"><video data-src="/assets/v/mamie.mp4" poster="/assets/v/mamie.jpg" muted loop playsinline></video></div><span class="stamp"><img src="/assets/img/souvenir-mamie.svg" alt=""></span><h3>Chez Mamie</h3><p class="who">Avec Mamie et son chat Pompon</p><span class="trap">Gare à la patte !</span></article>
+      <article class="post" style="--bg:#D9F4EE;--ink:#22A08C"><img class="head" src="/assets/img/tete-baleine.svg" alt=""><div class="win"><video data-src="/assets/v/baleine.mp4" poster="/assets/v/baleine.jpg" muted loop playsinline></video></div><span class="stamp"><img src="/assets/img/souvenir-baleine.svg" alt=""></span><h3>La Baleine</h3><p class="who">Chez Bulle</p><span class="trap">Une bombe !</span></article>
+      <article class="post" style="--bg:#E0ECFF;--ink:#4A7BD8"><img class="head" src="/assets/img/tete-avion.svg" alt=""><div class="win"><video data-src="/assets/v/avion.mp4" poster="/assets/v/avion.jpg" muted loop playsinline></video></div><span class="stamp"><img src="/assets/img/souvenir-avion.svg" alt=""></span><h3>L'Avion</h3><p class="who">Avec Lola</p><span class="trap">Ça penche !</span></article>
+      <article class="post" style="--bg:#ECE4FF;--ink:#7D67DB"><img class="head" src="/assets/img/tete-lune.svg" alt=""><div class="win"><video data-src="/assets/v/lune.mp4" poster="/assets/v/lune.jpg" muted loop playsinline></video></div><span class="stamp"><img src="/assets/img/souvenir-lune.svg" alt=""></span><h3>La Lune</h3><p class="who">Avec Cosmo</p><span class="trap">Deux par deux !</span></article>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFE7A3" d="M0 36 C 260 0 560 66 820 32 S 1240 4 1440 40 V70 H0 Z"/><path fill="none" stroke="#4A2C1F" stroke-width="5" d="M0 36 C 260 0 560 66 820 32 S 1240 4 1440 40"/></svg>
+<section class="finale">
+  <div class="wrap grid">
+    <div>
+      <span class="pill">La finale</span>
+      <h2>Chez le Big Boom</h2>
+      <div class="quote">Mon trône&nbsp;? Fais un CACABOUM, si tu l'oses&nbsp;!</div>
+      <img class="boss-head" src="/assets/img/tete-bigboom.svg" alt="Le Big Boom">
+    </div>
+    <div class="stage">
+      <img class="crown" src="/assets/img/souvenir-bigboom.svg" alt="">
+      <div class="phone"><video data-src="/assets/v/bigboom.mp4" poster="/assets/v/bigboom.jpg" muted loop playsinline></video></div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF4E6" d="M0 36 C 260 0 560 66 820 32 S 1240 4 1440 40 V70 H0 Z"/><path fill="none" stroke="#4A2C1F" stroke-width="5" d="M0 36 C 260 0 560 66 820 32 S 1240 4 1440 40"/></svg>
+<section class="band">
+  <div class="wrap">
+    <span class="pill" style="background:var(--blue)">Nouveau</span>
+    <h2>8 copains à débloquer</h2>
+    <p class="lead">Tu les rencontres en voyage. Débloque-les et joue avec eux : chacun son pouvoir.</p>
+    <div class="crew" id="crew">
+      <button class="mate" style="--d:0s"><span class="disc" style="background:var(--yellow)"><img src="/assets/img/bigBoom.svg" alt=""></span><b>Big Boom</b></button>
+      <button class="mate" style="--d:.15s"><span class="disc" style="background:var(--pink)"><img src="/assets/img/micro.svg" alt=""></span><b>Micro</b></button>
+      <button class="mate" style="--d:.3s"><span class="disc" style="background:var(--blue)"><img src="/assets/img/pompon.svg" alt=""></span><b>Pompon</b></button>
+      <button class="mate" style="--d:.45s"><span class="disc" style="background:var(--pinkPale)"><img src="/assets/img/lola.svg" alt=""></span><b>Lola</b></button>
+      <button class="mate" style="--d:.6s"><span class="disc" style="background:var(--bluePale)"><img src="/assets/img/bulle.svg" alt=""></span><b>Bulle</b></button>
+      <button class="mate" style="--d:.75s"><span class="disc" style="background:var(--yellow)"><img src="/assets/img/pirouette.svg" alt=""></span><b>Pirouette</b></button>
+      <button class="mate" style="--d:.9s"><span class="disc" style="background:var(--pink)"><img src="/assets/img/cosmo.svg" alt=""></span><b>Cosmo</b></button>
+      <button class="mate" style="--d:1.05s"><span class="disc" style="background:var(--blue)"><img src="/assets/img/poop-9-happy.svg" alt=""></span><b>Le roi</b></button>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset=".5" stop-color="#FFD3E3"/><stop offset=".5" stop-color="#CDEBFB"/></linearGradient></defs><path fill="url(#g)" d="M0 40 C 240 0 480 70 720 36 S 1200 0 1440 34 V70 H0 Z"/><path fill="none" stroke="#4A2C1F" stroke-width="5" d="M0 40 C 240 0 480 70 720 36 S 1200 0 1440 34"/></svg>
+<section class="duel">
+  <div class="wrap grid">
+    <div>
+      <span class="pill" style="background:var(--blue)">Nouveau</span>
+      <h2>Défie tes potes</h2>
+            <p class="lead">Chacun sur son iPhone, même à l'autre bout du monde. Ou à deux sur le même. Ou contre le Big Boom en personne.</p>
+      <div class="modes"><span>Chacun son iPhone</span><span>Sur le même iPhone</span></div>
+    </div>
+    <div class="stage"><div class="phone"><video data-src="/assets/v/duel.mp4" poster="/assets/v/duel.jpg" muted loop playsinline></video></div></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img class="king2" src="/assets/img/poop-9-happy.svg" alt="">
+    <h2>Prêt à tout faire péter&nbsp;?</h2>
+    <div class="cta">
+      <a class="badge" href="https://apps.apple.com/app/id6816433375"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/fr-fr" alt="Télécharger dans l'App Store" width="168" height="56"></a>
+    </div>
+    <p class="small">Gratuit sur iPhone et iPad</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav><a href="https://gregdev75.github.io/cacaboom/support/">Aide</a><a href="https://gregdev75.github.io/cacaboom/confidentialite/">Confidentialité</a></nav>
+    <p>Cacaboom, un jeu Mochi Studio</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <img class="ic" src="/apercu.png" alt="">
+  <div><b>Cacaboom</b><small>Gratuit sur iPhone</small></div>
+  <a href="https://apps.apple.com/app/id6816433375" tabindex="-1">Télécharger</a>
+</div>
+
+<script>
+// Vidéos : chacune joue seulement quand elle est à l'écran (chargées au dernier moment).
+const io = new IntersectionObserver((list) => {
+  for (const e of list) {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.dataset.src && !v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+    else v.pause();
+  }
+}, { rootMargin: '200px 0px', threshold: 0.2 });
+document.querySelectorAll('video[data-src]').forEach((v) => io.observe(v));
+
+// Points sous les cartes (téléphone).
+const cards = document.getElementById('cards'), dots = document.querySelectorAll('#dots i');
+cards.addEventListener('scroll', () => {
+  const i = Math.round(cards.scrollLeft / (cards.scrollWidth - cards.clientWidth) * (dots.length - 1));
+  dots.forEach((d, k) => d.classList.toggle('on', k === i));
+}, { passive: true });
+
+// Les copains sautent quand on les touche.
+document.querySelectorAll('.mate').forEach((m) => m.addEventListener('click', () => {
+  m.classList.remove('boing'); void m.offsetWidth; m.classList.add('boing');
+}));
+
+// Barre « Télécharger » en bas, dès que les boutons du haut sortent de l'écran.
+const dock = document.getElementById('dock');
+new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.getElementById('cta'));
+</script>
 </body>
 </html>
